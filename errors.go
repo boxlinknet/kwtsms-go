@@ -44,13 +44,14 @@ type InvalidEntry struct {
 
 // SendResult is the structured response from a single send operation (<= 200 numbers).
 type SendResult struct {
-	Result        string         `json:"result"`
-	Code          string         `json:"code,omitempty"`
-	Description   string         `json:"description,omitempty"`
-	Action        string         `json:"action,omitempty"`
-	MsgID         string         `json:"msg-id,omitempty"`
-	Numbers       int            `json:"numbers,omitempty"`
-	PointsCharged int            `json:"points-charged,omitempty"`
+	Result      string `json:"result"`
+	Code        string `json:"code,omitempty"`
+	Description string `json:"description,omitempty"`
+	Action      string `json:"action,omitempty"`
+	MsgID       string `json:"msg-id,omitempty"`
+	Numbers     int    `json:"numbers,omitempty"`
+	// 2026-12-03 21:52 +03: float64, the API may return decimal credits; int cut them (#2172)
+	PointsCharged float64        `json:"points-charged,omitempty"`
 	BalanceAfter  float64        `json:"balance-after,omitempty"`
 	UnixTimestamp int64          `json:"unix-timestamp,omitempty"`
 	Invalid       []InvalidEntry `json:"invalid,omitempty"`
@@ -58,11 +59,12 @@ type SendResult struct {
 
 // BulkSendResult is the aggregated response from sending to >200 numbers.
 type BulkSendResult struct {
-	Result        string         `json:"result"`
-	Bulk          bool           `json:"bulk"`
-	Batches       int            `json:"batches"`
-	Numbers       int            `json:"numbers"`
-	PointsCharged int            `json:"points-charged"`
+	Result  string `json:"result"`
+	Bulk    bool   `json:"bulk"`
+	Batches int    `json:"batches"`
+	Numbers int    `json:"numbers"`
+	// 2026-12-03 21:52 +03: float64, decimal credits (#2172)
+	PointsCharged float64        `json:"points-charged"`
 	BalanceAfter  *float64       `json:"balance-after"`
 	MsgIDs        []string       `json:"msg-ids"`
 	Errors        []BatchError   `json:"errors"`

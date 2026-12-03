@@ -82,13 +82,13 @@ func TestIntegrationSendValidKuwaitNumber(t *testing.T) {
 		if result.MsgID == "" {
 			t.Error("msg-id should be set on success")
 		}
-		t.Logf("msg-id: %s, points-charged: %d, balance-after: %.2f",
+		t.Logf("msg-id: %s, points-charged: %v, balance-after: %.2f",
 			result.MsgID, result.PointsCharged, result.BalanceAfter)
 
 		// Verify balance math: balance-after == initial - points-charged
-		expectedBalance := initialBalance - float64(result.PointsCharged)
+		expectedBalance := initialBalance - result.PointsCharged
 		if result.BalanceAfter != expectedBalance {
-			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%d) = %.2f, but balance-after = %.2f",
+			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%v) = %.2f, but balance-after = %.2f",
 				initialBalance, result.PointsCharged, expectedBalance, result.BalanceAfter)
 		}
 	}
@@ -138,13 +138,13 @@ func TestIntegrationSendMixedValidInvalid(t *testing.T) {
 	if len(result.Invalid) != 2 {
 		t.Errorf("expected 2 invalid entries, got %d", len(result.Invalid))
 	}
-	t.Logf("Result: %s, Invalid: %d, points-charged: %d, balance-after: %.2f",
+	t.Logf("Result: %s, Invalid: %d, points-charged: %v, balance-after: %.2f",
 		result.Result, len(result.Invalid), result.PointsCharged, result.BalanceAfter)
 
 	if result.Result == "OK" {
-		expectedBalance := initialBalance - float64(result.PointsCharged)
+		expectedBalance := initialBalance - result.PointsCharged
 		if result.BalanceAfter != expectedBalance {
-			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%d) = %.2f, but balance-after = %.2f",
+			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%v) = %.2f, but balance-after = %.2f",
 				initialBalance, result.PointsCharged, expectedBalance, result.BalanceAfter)
 		}
 	}
@@ -175,13 +175,13 @@ func TestIntegrationSendNormalization(t *testing.T) {
 			if result.Code == "ERR025" || result.Code == "ERR006" {
 				t.Errorf("normalization should handle %s, got %s", tt.name, result.Code)
 			}
-			t.Logf("%s: result=%s code=%s points-charged=%d balance-after=%.2f",
+			t.Logf("%s: result=%s code=%s points-charged=%v balance-after=%.2f",
 				tt.name, result.Result, result.Code, result.PointsCharged, result.BalanceAfter)
 
 			if result.Result == "OK" {
-				expectedBalance := initialBalance - float64(result.PointsCharged)
+				expectedBalance := initialBalance - result.PointsCharged
 				if result.BalanceAfter != expectedBalance {
-					t.Errorf("balance mismatch: initial(%.2f) - points-charged(%d) = %.2f, but balance-after = %.2f",
+					t.Errorf("balance mismatch: initial(%.2f) - points-charged(%v) = %.2f, but balance-after = %.2f",
 						initialBalance, result.PointsCharged, expectedBalance, result.BalanceAfter)
 				}
 			}
@@ -209,13 +209,13 @@ func TestIntegrationSendDeduplication(t *testing.T) {
 	if result.Result == "OK" && result.Numbers > 1 {
 		t.Errorf("dedup should send to 1 number, got %d", result.Numbers)
 	}
-	t.Logf("Dedup result: %s, numbers=%d, points-charged=%d, balance-after=%.2f",
+	t.Logf("Dedup result: %s, numbers=%d, points-charged=%v, balance-after=%.2f",
 		result.Result, result.Numbers, result.PointsCharged, result.BalanceAfter)
 
 	if result.Result == "OK" {
-		expectedBalance := initialBalance - float64(result.PointsCharged)
+		expectedBalance := initialBalance - result.PointsCharged
 		if result.BalanceAfter != expectedBalance {
-			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%d) = %.2f, but balance-after = %.2f",
+			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%v) = %.2f, but balance-after = %.2f",
 				initialBalance, result.PointsCharged, expectedBalance, result.BalanceAfter)
 		}
 	}
@@ -271,13 +271,13 @@ func TestIntegrationSendEmptySenderID(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("Empty sender: result=%s code=%s points-charged=%d balance-after=%.2f",
+	t.Logf("Empty sender: result=%s code=%s points-charged=%v balance-after=%.2f",
 		result.Result, result.Code, result.PointsCharged, result.BalanceAfter)
 
 	if result.Result == "OK" {
-		expectedBalance := initialBalance - float64(result.PointsCharged)
+		expectedBalance := initialBalance - result.PointsCharged
 		if result.BalanceAfter != expectedBalance {
-			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%d) = %.2f, but balance-after = %.2f",
+			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%v) = %.2f, but balance-after = %.2f",
 				initialBalance, result.PointsCharged, expectedBalance, result.BalanceAfter)
 		}
 	}
@@ -292,13 +292,13 @@ func TestIntegrationSendWrongSenderID(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	t.Logf("Wrong sender: result=%s code=%s action=%s points-charged=%d balance-after=%.2f",
+	t.Logf("Wrong sender: result=%s code=%s action=%s points-charged=%v balance-after=%.2f",
 		result.Result, result.Code, result.Action, result.PointsCharged, result.BalanceAfter)
 
 	if result.Result == "OK" {
-		expectedBalance := initialBalance - float64(result.PointsCharged)
+		expectedBalance := initialBalance - result.PointsCharged
 		if result.BalanceAfter != expectedBalance {
-			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%d) = %.2f, but balance-after = %.2f",
+			t.Errorf("balance mismatch: initial(%.2f) - points-charged(%v) = %.2f, but balance-after = %.2f",
 				initialBalance, result.PointsCharged, expectedBalance, result.BalanceAfter)
 		}
 	}

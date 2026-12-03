@@ -297,6 +297,14 @@ func TestMockedAPIErrors(t *testing.T) {
 	}
 }
 
+// 2026-12-03 21:53 +03: decimal credits are kept, not cut to int (#2172)
+func TestMapToSendResultDecimalCredits(t *testing.T) {
+	r := mapToSendResult(map[string]any{"result": "OK", "points-charged": 1.5, "balance-after": 998.5})
+	if r.PointsCharged != 1.5 || r.BalanceAfter != 998.5 {
+		t.Errorf("got %v / %v, want 1.5 / 998.5", r.PointsCharged, r.BalanceAfter)
+	}
+}
+
 // TestMapToSendResult tests the response map conversion.
 func TestMapToSendResult(t *testing.T) {
 	data := map[string]any{
@@ -319,7 +327,7 @@ func TestMapToSendResult(t *testing.T) {
 		t.Errorf("Numbers = %d, want 2", r.Numbers)
 	}
 	if r.PointsCharged != 2 {
-		t.Errorf("PointsCharged = %d, want 2", r.PointsCharged)
+		t.Errorf("PointsCharged = %v, want 2", r.PointsCharged)
 	}
 	if r.BalanceAfter != 98 {
 		t.Errorf("BalanceAfter = %f, want 98", r.BalanceAfter)

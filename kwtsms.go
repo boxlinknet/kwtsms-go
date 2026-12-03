@@ -585,7 +585,8 @@ func (c *KwtSMS) sendBulk(numbers []string, message string, sender string) BulkS
 	var msgIDs []string
 	var errors []BatchError
 	totalNums := 0
-	totalPts := 0
+	// 2026-12-03 21:52 +03: float64, decimal credits (#2172)
+	totalPts := 0.0
 	var lastBalance *float64
 
 	for i, batch := range batches {
@@ -630,7 +631,7 @@ func (c *KwtSMS) sendBulk(numbers []string, message string, sender string) BulkS
 				mid, _ := data["msg-id"].(string)
 				msgIDs = append(msgIDs, mid)
 				totalNums += int(toFloat64(data["numbers"]))
-				totalPts += int(toFloat64(data["points-charged"]))
+				totalPts += toFloat64(data["points-charged"])
 				if ba, ok := data["balance-after"]; ok {
 					v := toFloat64(ba)
 					lastBalance = &v
@@ -718,7 +719,7 @@ func mapToSendResult(data map[string]any) *SendResult {
 	r.Description, _ = data["description"].(string)
 	r.MsgID, _ = data["msg-id"].(string)
 	r.Numbers = int(toFloat64(data["numbers"]))
-	r.PointsCharged = int(toFloat64(data["points-charged"]))
+	r.PointsCharged = toFloat64(data["points-charged"]) // 2026-12-03 21:52 +03: no int cut (#2172)
 	r.BalanceAfter = toFloat64(data["balance-after"])
 	r.UnixTimestamp = int64(toFloat64(data["unix-timestamp"]))
 	return r

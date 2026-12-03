@@ -664,7 +664,7 @@ func TestMockBulkSend250Batches(t *testing.T) {
 			t.Errorf("expected batches [200 50], got %v", batchSizes)
 		}
 		if result.Numbers != 250 || result.PointsCharged != 250 {
-			t.Errorf("expected 250 numbers and 250 points, got %d and %d", result.Numbers, result.PointsCharged)
+			t.Errorf("expected 250 numbers and 250 points, got %d and %v", result.Numbers, result.PointsCharged)
 		}
 		if result.BalanceAfter != 750 {
 			t.Errorf("expected balance-after 750, got %.2f", result.BalanceAfter)

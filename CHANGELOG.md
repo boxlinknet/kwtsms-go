@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Decimal credit values from the API are kept: `PointsCharged` in `SendResult` and `BulkSendResult` is now `float64` (was `int`, which cut 1.5 to 1). Code that uses it as an `int` needs `int(...)`.
+
 ## [0.5.0] - 2026-11-06
 
 ### Added
